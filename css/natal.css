@@ -1,0 +1,134 @@
+/* =====================================================
+   TEMA NATAL
+   Hanya warna dan hiasan. Font dan tata letak tidak diubah.
+   ===================================================== */
+:root {
+    --gold-dark: #e0b04a;
+    --dark-bg: #12352a;
+    --light-bg: #fbf7ef;
+    --border: rgba(224, 176, 74, 0.28);
+    --natal-merah: #9b1c2c;
+    --natal-hijau: #12352a;
+}
+
+/* ----- Warna ----- */
+nav.scrolled { background: rgba(14, 43, 34, 0.94); }
+nav ul li a:hover,
+.btn-nav,
+.btn-primary,
+.prev:hover,
+.next:hover { background: var(--natal-merah); }
+.btn-primary { box-shadow: 0 8px 24px rgba(155, 28, 44, 0.4); }
+
+.about h2,
+.schedule h2 { color: var(--natal-hijau); }
+.about .about-title,
+.news-header h2,
+.section-renungan > h2,
+.schedule-card h3,
+.news-content a,
+.renungan-card .ayat { color: var(--natal-merah); }
+.news-content a:hover { color: var(--natal-hijau); }
+
+.feature-card,
+.schedule-card { border-top: 4px solid var(--natal-merah); }
+.news-card,
+.renungan-card { border-top: 4px solid var(--natal-hijau); }
+
+@media (max-width: 768px) {
+    nav ul.active { background: var(--natal-hijau); }
+}
+
+/* ----- Topi Natal di tulisan "Come" dan di logo ----- */
+.hero h1 .come {
+    position: relative;
+    width: fit-content;
+}
+.hero h1 .come::after,
+.logo::after {
+    content: "";
+    position: absolute;
+    background: url("../tema/topi.svg") center / contain no-repeat;
+    pointer-events: none;
+}
+/* ukuran memakai "em" supaya ikut mengecil di HP */
+.hero h1 .come::after {
+    width: 0.74em;
+    height: 0.59em;
+    left: -0.2em;
+    top: -0.2em;
+    transform: rotate(-24deg);
+}
+.logo { position: relative; }
+.logo::after {
+    width: 42px;
+    height: 34px;
+    left: 0;
+    top: -8px;
+    transform: rotate(-22deg);
+}
+
+/* ----- Salju halus dan lampu hias di hero ----- */
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.85) 2px, transparent 3px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.6) 1.5px, transparent 2.5px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.45) 1px, transparent 2px);
+    background-size: 230px 300px, 170px 200px, 110px 150px;
+    animation: salju 18s linear infinite;
+}
+@keyframes salju {
+    from { background-position: 20px 0, 90px 0, 40px 0; }
+    to   { background-position: 20px 600px, 90px 400px, 40px 300px; }
+}
+.hero::after,
+footer::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    background: url("../tema/lampu.svg") left top / 120px 30px repeat-x;
+    pointer-events: none;
+}
+.hero::after { bottom: 0; }
+footer { position: relative; }
+footer::before { top: 0; }
+
+/* ----- Daun holly kecil di bawah/samping judul ----- */
+.schedule h2::after,
+.news-header h2::after,
+.section-renungan > h2::after {
+    content: "";
+    display: block;
+    width: 52px;
+    height: 32px;
+    margin: 8px auto 0;
+    background: url("../tema/holly.svg") center / contain no-repeat;
+}
+.about-title::after {
+    content: "";
+    display: inline-block;
+    width: 32px;
+    height: 20px;
+    margin-left: 8px;
+    vertical-align: middle;
+    background: url("../tema/holly.svg") center / contain no-repeat;
+}
+
+/* Matikan animasi untuk pengguna yang memilih "kurangi gerakan" */
+@media (prefers-reduced-motion: reduce) {
+    .hero::before { animation: none; }
+}
